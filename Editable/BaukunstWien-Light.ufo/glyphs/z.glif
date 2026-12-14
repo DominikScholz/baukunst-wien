@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="z" format="2">
+  <advance width="768"/>
+  <unicode hex="007A"/>
+  <anchor x="379" y="0" name="top"/>
+  <anchor x="387" y="0" name="bottom"/>
+  <anchor x="387" y="0" name="ogonek"/>
+  <outline>
+    <component base="Z"/>
+  </outline>
+</glyph>

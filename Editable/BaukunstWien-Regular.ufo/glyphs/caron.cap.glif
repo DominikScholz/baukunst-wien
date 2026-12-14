@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="caron.cap" format="2">
+  <anchor x="0" y="0" name="_top"/>
+  <outline>
+    <contour>
+      <point x="-201" y="903" type="line"/>
+      <point x="-58" y="771" type="line"/>
+      <point x="58" y="771" type="line"/>
+      <point x="201" y="903" type="line"/>
+      <point x="85" y="903" type="line"/>
+      <point x="0" y="833" type="line"/>
+      <point x="-85" y="903" type="line"/>
+    </contour>
+  </outline>
+</glyph>

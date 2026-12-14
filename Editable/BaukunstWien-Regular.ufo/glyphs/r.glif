@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="r" format="2">
+  <advance width="829"/>
+  <unicode hex="0072"/>
+  <anchor x="375" y="0" name="top"/>
+  <anchor x="412" y="0" name="bottom"/>
+  <anchor x="412" y="0" name="ogonek"/>
+  <outline>
+    <component base="R"/>
+  </outline>
+</glyph>

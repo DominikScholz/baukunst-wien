@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="integral" format="2">
+  <advance width="522"/>
+  <unicode hex="222B"/>
+  <outline>
+    <contour>
+      <point x="49" y="-126" type="line"/>
+      <point x="104" y="-126" type="line" smooth="yes"/>
+      <point x="244" y="-126"/>
+      <point x="308" y="-62"/>
+      <point x="308" y="83" type="curve" smooth="yes"/>
+      <point x="308" y="535" type="line" smooth="yes"/>
+      <point x="308" y="615"/>
+      <point x="340" y="643"/>
+      <point x="418" y="643" type="curve" smooth="yes"/>
+      <point x="473" y="643" type="line"/>
+      <point x="473" y="739" type="line"/>
+      <point x="411" y="739" type="line" smooth="yes"/>
+      <point x="268" y="739"/>
+      <point x="202" y="675"/>
+      <point x="202" y="535" type="curve" smooth="yes"/>
+      <point x="202" y="83" type="line" smooth="yes"/>
+      <point x="202" y="1"/>
+      <point x="178" y="-30"/>
+      <point x="104" y="-30" type="curve" smooth="yes"/>
+      <point x="49" y="-30" type="line"/>
+    </contour>
+  </outline>
+</glyph>

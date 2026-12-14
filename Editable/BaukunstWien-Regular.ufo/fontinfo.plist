@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>975</integer>
+    <key>capHeight</key>
+    <integer>700</integer>
+    <key>descender</key>
+    <integer>-225</integer>
+    <key>familyName</key>
+    <string>Baukunst Wien</string>
+    <key>italicAngle</key>
+    <integer>0</integer>
+    <key>openTypeHheaAscender</key>
+    <integer>975</integer>
+    <key>openTypeHheaDescender</key>
+    <integer>-225</integer>
+    <key>openTypeHheaLineGap</key>
+    <integer>0</integer>
+    <key>openTypeNameDescription</key>
+    <string>Geometric display capitals drawn from the cover lettering of Die Baukunst unserer Zeit. Includes the original joined TT.</string>
+    <key>openTypeNameSampleText</key>
+    <string>Die Baukunst unserer Zeit</string>
+    <key>openTypeOS2Selection</key>
+    <array>
+      <integer>7</integer>
+    </array>
+    <key>openTypeOS2Type</key>
+    <array/>
+    <key>openTypeOS2TypoAscender</key>
+    <integer>975</integer>
+    <key>openTypeOS2TypoDescender</key>
+    <integer>-225</integer>
+    <key>openTypeOS2TypoLineGap</key>
+    <integer>0</integer>
+    <key>openTypeOS2VendorID</key>
+    <string>BWIE</string>
+    <key>openTypeOS2WeightClass</key>
+    <integer>400</integer>
+    <key>openTypeOS2WidthClass</key>
+    <integer>5</integer>
+    <key>openTypeOS2WinAscent</key>
+    <integer>975</integer>
+    <key>openTypeOS2WinDescent</key>
+    <integer>225</integer>
+    <key>postscriptBlueValues</key>
+    <array>
+      <integer>-8</integer>
+      <integer>0</integer>
+      <integer>700</integer>
+      <integer>708</integer>
+    </array>
+    <key>postscriptFontName</key>
+    <string>BaukunstWien-Regular</string>
+    <key>postscriptStemSnapH</key>
+    <array>
+      <integer>103</integer>
+    </array>
+    <key>postscriptStemSnapV</key>
+    <array>
+      <integer>110</integer>
+    </array>
+    <key>postscriptUnderlinePosition</key>
+    <integer>-120</integer>
+    <key>postscriptUnderlineThickness</key>
+    <integer>56</integer>
+    <key>styleMapFamilyName</key>
+    <string>Baukunst Wien</string>
+    <key>styleMapStyleName</key>
+    <string>regular</string>
+    <key>styleName</key>
+    <string>Regular</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>1</integer>
+    <key>versionMinor</key>
+    <integer>2</integer>
+    <key>xHeight</key>
+    <integer>700</integer>
+  </dict>
+</plist>

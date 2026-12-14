@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="q" format="2">
+  <advance width="831"/>
+  <unicode hex="0071"/>
+  <anchor x="415" y="0" name="top"/>
+  <anchor x="429" y="0" name="bottom"/>
+  <anchor x="429" y="0" name="ogonek"/>
+  <outline>
+    <component base="Q"/>
+  </outline>
+</glyph>

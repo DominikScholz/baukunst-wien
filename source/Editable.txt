@@ -1,0 +1,17 @@
+BAUKUNST WIEN  /  EDITABLE SOURCES
+
+Each UFO 3 folder contains a complete, independent design. Open the .ufo
+folder as a font in an editor that supports Unified Font Objects. Keep the
+files inside each folder together.
+
+Both sources use a 1000-unit em, a 700-unit cap height, cubic outlines and
+composite accents. Lowercase letters reuse the capital shapes. Kerning
+classes, mark positions and OpenType substitutions live in features.fea.
+The joined pair is named T_T. The styles have different proportions and
+are intended as two static cuts.
+
+To rebuild either design with fontmake, run one of these commands from
+the folder containing the two UFOs.
+
+fontmake -u BaukunstWien-Regular.ufo -o otf --no-autohint --no-production-names
+fontmake -u BaukunstWien-Light.ufo -o otf --no-autohint --no-production-names

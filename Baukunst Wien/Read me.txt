@@ -1,0 +1,37 @@
+BAUKUNST WIEN
+Regular and Light  /  Version 1.002
+
+W now has even outer strokes and slightly fuller lower joins in both
+weights, including its accented forms. Letter widths and spacing are unchanged.
+
+Open “Try Baukunst Wien.html” in a browser to preview both weights offline.
+Type into the field, or select A–Z to see the alphabet and figures.
+
+Install
+
+On a Mac, double-click BaukunstWien.ttc and choose Install in Font Book.
+This one collection contains both weights.
+
+For individual font files, choose the two .otf files in OpenType or the two
+.ttf files in TrueType. Each format contains the same family. Installing
+one format avoids duplicate entries in your font menu.
+
+For the web, keep the CSS and both .woff2 files together. Link the CSS from
+your page and use font-family: "Baukunst Wien", sans-serif. Use weight 400
+for Regular or 300 for Light.
+
+Setting the type
+
+Regular follows the title “Die Baukunst unserer Zeit”. Light follows the
+smaller “Otto Wagner” line with a wider E, wider R and more word spacing.
+Both cuts are display capitals. Lowercase input draws the same capitals and
+keeps the original text intact. For the cover effect, start at zero tracking
+with kerning and standard ligatures enabled.
+
+Type TT, Tt, tT or tt for the joined bar seen in OTTO. Disable standard
+ligatures (liga) to separate the two Ts. Other OpenType options include
+tabular figures (tnum), diagonal fractions (frac), superscripts (sups)
+and subscripts (subs).
+
+The source image shows A B D E G I K N O R S T U W Z and a joined TT.
+The other capitals, numbers, accents and punctuation extend that design.

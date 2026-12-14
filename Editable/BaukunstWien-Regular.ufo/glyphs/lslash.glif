@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lslash" format="2">
+  <advance width="701"/>
+  <unicode hex="0142"/>
+  <anchor x="353" y="0" name="top"/>
+  <anchor x="353" y="0" name="bottom"/>
+  <anchor x="353" y="0" name="ogonek"/>
+  <outline>
+    <component base="Lslash"/>
+  </outline>
+</glyph>

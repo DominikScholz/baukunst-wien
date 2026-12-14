@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uniFB04" format="2">
+  <advance width="2232"/>
+  <unicode hex="FB04"/>
+  <outline>
+    <contour>
+      <point x="112" y="0" type="line"/>
+      <point x="210" y="0" type="line"/>
+      <point x="210" y="346" type="line"/>
+      <point x="671" y="346" type="line"/>
+      <point x="671" y="440" type="line"/>
+      <point x="210" y="440" type="line"/>
+      <point x="210" y="606" type="line"/>
+      <point x="697" y="606" type="line"/>
+      <point x="697" y="700" type="line"/>
+      <point x="112" y="700" type="line"/>
+    </contour>
+    <contour>
+      <point x="845" y="0" type="line"/>
+      <point x="943" y="0" type="line"/>
+      <point x="943" y="346" type="line"/>
+      <point x="1404" y="346" type="line"/>
+      <point x="1404" y="440" type="line"/>
+      <point x="943" y="440" type="line"/>
+      <point x="943" y="606" type="line"/>
+      <point x="1430" y="606" type="line"/>
+      <point x="1430" y="700" type="line"/>
+      <point x="845" y="700" type="line"/>
+    </contour>
+    <contour>
+      <point x="1578" y="0" type="line"/>
+      <point x="2193" y="0" type="line"/>
+      <point x="2193" y="94" type="line"/>
+      <point x="1676" y="94" type="line"/>
+      <point x="1676" y="700" type="line"/>
+      <point x="1578" y="700" type="line"/>
+    </contour>
+  </outline>
+</glyph>

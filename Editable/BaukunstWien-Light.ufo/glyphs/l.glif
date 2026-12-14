@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="l" format="2">
+  <advance width="766"/>
+  <unicode hex="006C"/>
+  <anchor x="330" y="0" name="top"/>
+  <anchor x="420" y="0" name="bottom"/>
+  <anchor x="657" y="0" name="ogonek"/>
+  <anchor x="283" y="0" name="side"/>
+  <outline>
+    <component base="L"/>
+  </outline>
+</glyph>

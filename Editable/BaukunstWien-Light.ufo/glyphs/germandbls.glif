@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="germandbls" format="2">
+  <advance width="790"/>
+  <unicode hex="00DF"/>
+  <anchor x="377" y="0" name="top"/>
+  <anchor x="415" y="0" name="bottom"/>
+  <anchor x="415" y="0" name="ogonek"/>
+  <outline>
+    <component base="uni1E9E"/>
+  </outline>
+</glyph>

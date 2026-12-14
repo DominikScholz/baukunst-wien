@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.subs" format="2">
+  <advance width="248"/>
+  <unicode hex="2081"/>
+  <outline>
+    <contour>
+      <point x="143" y="-119" type="line"/>
+      <point x="209" y="-119" type="line"/>
+      <point x="209" y="287" type="line"/>
+      <point x="143" y="287" type="line"/>
+      <point x="39" y="223" type="line"/>
+      <point x="39" y="150" type="line"/>
+      <point x="143" y="214" type="line"/>
+    </contour>
+  </outline>
+</glyph>

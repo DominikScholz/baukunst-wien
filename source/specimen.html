@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baukunst Wien — Type specimen</title>
+<style>
+@font-face { font-family: Baukunst; src: url(data:font/woff2;base64,REGULAR_DATA) format("woff2"); font-weight:400; font-display:block }
+@font-face { font-family: Baukunst; src: url(data:font/woff2;base64,LIGHT_DATA) format("woff2"); font-weight:300; font-display:block }
+* { box-sizing:border-box }
+html, body { margin:0 }
+:root { color-scheme:light dark; --paper:#dfd0b9; --ink:#282321; --accent-ink:#8f3925; --line:var(--border, #92887566); --label:var(--muted-foreground, #756d62); }
+body { color:var(--foreground,CanvasText); font:14px/1.35 var(--font-sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif) }
+[hidden] { display:none !important }
+main { margin:auto; max-width:1000px; container-type:inline-size }
+.sheet { position:relative; isolation:isolate; color:var(--ink); background:radial-gradient(ellipse at 42% 26%,#fff5d746,transparent 58%),radial-gradient(ellipse at 98% 20%,#90784b1a,transparent 50%),linear-gradient(107deg,#e1cfb5,#deceb6 58%,#d1c1a8); overflow:hidden; border-radius:var(--radius,5px); padding:16px; aspect-ratio:1480/988 }
+.sheet::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.105; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0H170V170H0z'/%3E%3C/svg%3E") }
+.type { font:400 1em/1 Baukunst,sans-serif; font-kerning:normal; font-synthesis:none; letter-spacing:normal; font-variant-ligatures:common-ligatures; text-rendering:geometricPrecision }
+.sheet.separate .type { font-variant-ligatures:none }
+.light { font-weight:300 }
+#cover .type { position:absolute; margin:0; white-space:nowrap; text-align:left }
+.work { top:13.12%; left:6.40%; font-size:10.305cqw; line-height:.957 }
+.author { top:71.68%; left:16.24%; font-size:8.13cqw }
+#cover .author.separate { font-size:7.67cqw }
+#proof { position:absolute; inset:0 7.5%; display:grid; grid-template-rows:1fr 1fr; }
+.weight { position:relative; display:grid; place-items:center start; min-width:0; padding-top:4.7cqw }
+.weight + .weight { border-top:1px solid #5b442e55 }
+.legend { position:absolute; top:4cqw; left:0; font:500 clamp(9px,1.8cqw,16px)/1.2 var(--font-mono,"SF Mono",Menlo,monospace); color:var(--accent-ink); letter-spacing:.09em; text-transform:uppercase }
+.sample { width:100%; overflow-wrap:anywhere; font-size:10cqw; line-height:1.13; white-space:pre-wrap; text-wrap:balance }
+#alphabet { position:absolute; inset:0 5%; display:flex; flex-direction:column; justify-content:center; gap:3.2cqw; text-align:center }
+#alphabet .type { font-size:7.8cqw; line-height:1.22; white-space:nowrap }
+#alphabet .light { font-size:6.8cqw; line-height:1.28; border-top:1px solid #5b442e55; padding-top:3.2cqw }
+.controls { display:flex; align-items:center; gap:14px; padding:11px 0 2px }
+.entry { flex:1; display:flex; gap:10px; align-items:center; min-width:0; padding:0 10px 0 12px; border:1px solid var(--line); border-radius:var(--radius,5px) }
+input[type=text] { padding:10px 0; min-width:0; width:100%; background:none; border:none; font:inherit; font-size:15px; color:inherit; outline:0 }
+input::placeholder { color:var(--label); opacity:1 }
+button, .option { color:inherit; font:inherit; font-size:13px; white-space:nowrap; cursor:pointer; padding:6px 0; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; background:none }
+button:hover,.option:hover { text-decoration:underline; text-underline-offset:4px }
+#letters { font-size:15px; font-weight:500; text-decoration:underline; text-underline-offset:4px; padding:8px 3px }
+#letters[aria-pressed=true] { color:var(--primary,var(--foreground,CanvasText)) }
+input[type=checkbox] { width:15px; height:15px; margin:0; accent-color:var(--foreground,CanvasText); cursor:pointer }
+.entry:focus-within, button:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+.entry svg { flex:none; opacity:.7 }
+#restore { text-decoration:underline; text-underline-offset:3px }
+@container (max-width:520px) {
+  .controls { gap:10px; padding-top:9px }
+  .entry { gap:6px; padding:0 8px }
+  .entry svg { display:none }
+  input[type=text] { font-size:16px; padding:8px 0 }
+  .option { gap:4px; font-size:12px }
+  #letters { font-size:13px }
+  #restore { font-size:12px }
+}
+@container (max-width:325px) { .controls { flex-wrap:wrap } .entry { flex-basis:100% } #letters { margin-left:auto } }
+@media print { .controls {display:none} .sheet {border-radius:0; print-color-adjust:exact; -webkit-print-color-adjust:exact} }
+</style>
+</head>
+<body>
+<main>
+  <section class="sheet" aria-label="Baukunst Wien type specimen">
+    <div id="cover" lang="de">
+      <div class="type work">DIE BAUKUNST<br>UNSERER ZEIT</div>
+      <div class="type light author">OTTO WAGNER</div>
+    </div>
+    <div id="proof" hidden>
+      <div class="weight"><span class="legend">Regular</span><div class="type sample"></div></div>
+      <div class="weight"><span class="legend">Light</span><div class="type light sample"></div></div>
+    </div>
+    <div id="alphabet" hidden>
+      <div class="type">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>0123456789</div>
+      <div class="type light">Ä Ö Ü ẞ Æ Œ Ø Å Ç<br>&amp; ! ? + × € £ $ № ½</div>
+    </div>
+  </section>
+  <div class="controls">
+    <div class="entry">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V2.5H14V5M8 3V13.5M5 13.5H11" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+      <input type="text" id="try" name="sample" placeholder="Type to compare both weights" maxlength="64" autocomplete="off" spellcheck="false" aria-label="Type to preview both weights" aria-controls="proof">
+      <button id="restore" type="button" hidden>Reset</button>
+    </div>
+    <label class="option"><input id="join" type="checkbox" checked>Joined TT</label>
+    <button id="letters" aria-pressed="false" type="button" title="Show the alphabet" aria-controls="alphabet">A–Z</button>
+  </div>
+</main>
+<script>
+(() => {
+  const el=id=>document.getElementById(id);
+  const input=el('try'), cover=el('cover'), proof=el('proof'), alphabet=el('alphabet');
+  const join=el('join'), letters=el('letters'), restore=el('restore');
+  const sheet=document.querySelector('.sheet'), samples=[...document.querySelectorAll('.sample')];
+  let showingAlphabet=false;
+  function fit() {
+    input.placeholder = sheet.clientWidth<520?'Type here':'Type to compare both weights';
+    if (proof.hidden) return;
+    let lo=sheet.clientWidth*.022,hi=sheet.clientWidth*.164;
+    function setSize(size) { for(const s of samples) s.style.fontSize=size+'px'; }
+    for (let i=0; i<10; i++) {
+      const px=(lo+hi)/2;
+      setSize(px);
+      const fits=samples.every(s=>s.scrollWidth<=s.clientWidth+1&&s.offsetHeight<=sheet.clientWidth*.214);
+      if(fits) lo=px; else hi=px;
+    }
+    setSize(lo);
+  }
+  function display() {
+    const value=input.value.trim();
+    const hasText=!!value;
+    cover.hidden=hasText||showingAlphabet;
+    proof.hidden=!hasText||showingAlphabet;
+    alphabet.hidden=!showingAlphabet;
+    letters.setAttribute('aria-pressed',String(showingAlphabet));
+    letters.textContent=showingAlphabet?'Back':'A–Z';
+    letters.title=showingAlphabet?'Return to the specimen':'Show the alphabet';
+    restore.hidden=!hasText&&!showingAlphabet&&join.checked;
+    sheet.classList.toggle('separate',!join.checked);
+    document.querySelector('.author').classList.toggle('separate',!join.checked);
+    for(const s of samples) s.textContent=value;
+    fit();
+  }
+  input.addEventListener('input',()=>{showingAlphabet=false; display()});
+  join.addEventListener('change',display);
+  letters.addEventListener('click',()=>{showingAlphabet=!showingAlphabet; display()});
+  function reset() { input.value=''; showingAlphabet=false; join.checked=true; display(); input.focus() }
+  restore.addEventListener('click',reset);
+  input.addEventListener('keydown',e=>{ if(e.key==='Escape') reset() });
+  new ResizeObserver(fit).observe(sheet);
+  document.fonts.ready.then(fit);
+  display();
+})();
+</script>
+</body>
+</html>

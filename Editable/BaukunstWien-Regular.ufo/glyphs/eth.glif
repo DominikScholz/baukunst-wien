@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="eth" format="2">
+  <advance width="701"/>
+  <unicode hex="00F0"/>
+  <anchor x="321" y="0" name="top"/>
+  <anchor x="342" y="0" name="bottom"/>
+  <anchor x="342" y="0" name="ogonek"/>
+  <outline>
+    <component base="Eth"/>
+  </outline>
+</glyph>
