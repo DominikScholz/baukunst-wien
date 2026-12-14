@@ -33,7 +33,7 @@ def draw(d):
             f'C{br-v} 482 {bt+38} {high} {bt-4} {high} H{v} Z')
     bj=path(f'M{v} {mid} H{low-7} C{low+60} {mid} {bw-v} 294 {bw-v} 225 '
             f'C{bw-v} 157 {low+60} {h} {low-7} {h} H{v} Z')
-    add('B',cut(b,group(bi,bj)),pick(83,96),66)
+    add('B',cut(b,group(bi,bj)),side,66)
 
     # Narrow semicircular D from DIE, with a tiny flat before the arc.
     dw=pick(514,520)
@@ -47,10 +47,10 @@ def draw(d):
     ew=pick(540,622)
     arm=ew-pick(38,37)
     add('E',poly(0,0,0,700,arm,700,arm,top,v,top,v,high,arm,high,
-                 arm,mid,v,mid,v,h,ew,h,ew,0),side,pick(70,92))
+                 arm,mid,v,mid,v,h,ew,h,ew,0),side,pick(64,68))
     add('F',poly(0,0,0,700,arm,700,arm,top,v,top,v,high,arm-26,high,
-                 arm-26,mid,v,mid,v,0),side,50)
-    add('I',rect(0,0,pick(111,v),700),114,117)
+                 arm-26,mid,v,mid,v,0),side,30)
+    add('I',rect(0,0,pick(111,v),700),side,side)
 
     if d.light:
         k=poly(0,0,0,700,v,700,v,358,451,700,593,700,329,443,721,0,588,0,
@@ -75,9 +75,9 @@ def draw(d):
     ri=path(f'M{v} {high} H{rt-4} C{rt+38} {high} {rw-v} 482 {rw-v} 524 '
             f'C{rw-v} 566 {rt+38} {top} {rt-4} {top} H{v} Z')
     r=cut(r,ri)
-    add('P',r,side,54)
+    add('P',r,side,33)
     add('R',union(r,poly(pick(274,325),375,pick(398,439),375,
-                         leg,0,pick(488,546),0)),side,pick(111,95))
+                         leg,0,pick(488,546),0)),side,44)
     sw=pick(665,661)
     st=pick(499,507)
     sb=pick(442,439)
@@ -100,7 +100,7 @@ def draw(d):
     inset=pick(192,193)
     add('T_T',poly(0,700,tt,700,tt,top,tt-inset,top,tt-inset,0,
                    tt-inset-v,0,tt-inset-v,top,inset+v,top,inset+v,0,
-                   inset,0,inset,top,0,top),24,24,key='T')
+                   inset,0,inset,top,0,top),24,24)
 
     uw=pick(634,636)
     uv=pick(106,97)
@@ -149,7 +149,7 @@ def draw(d):
            f'C{jw/2+91} {bottom} {jw-v} 166 {jw-v} 265 V700 H{jw} V265 '
            f'C{jw} 113 {jw/2+151} -5 {jw/2} -5 C{jw/2-151} -5 0 107 0 256 Z')
     add('J',j,36,side)
-    add('L',poly(0,0,0,700,v,700,v,h,ew-7,h,ew-7,0),side,39)
+    add('L',poly(0,0,0,700,v,700,v,h,ew-7,h,ew-7,0),side,14)
     mw=pick(828,818)
     mc=mw/2
     # A flat inner crotch, following W and the shape of the A.

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uniFB01" format="2">
-  <advance width="1062"/>
+  <advance width="1035"/>
   <unicode hex="FB01"/>
   <outline>
     <contour>
@@ -16,10 +16,10 @@
       <point x="112" y="700" type="line"/>
     </contour>
     <contour>
-      <point x="847" y="0" type="line"/>
-      <point x="945" y="0" type="line"/>
-      <point x="945" y="700" type="line"/>
-      <point x="847" y="700" type="line"/>
+      <point x="825" y="0" type="line"/>
+      <point x="923" y="0" type="line"/>
+      <point x="923" y="700" type="line"/>
+      <point x="825" y="700" type="line"/>
     </contour>
   </outline>
 </glyph>

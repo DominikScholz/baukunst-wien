@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="b" format="2">
-  <advance width="780"/>
+  <advance width="803"/>
   <unicode hex="0062"/>
-  <anchor x="360" y="0" name="top"/>
-  <anchor x="398" y="0" name="bottom"/>
-  <anchor x="398" y="0" name="ogonek"/>
+  <anchor x="384" y="0" name="top"/>
+  <anchor x="422" y="0" name="bottom"/>
+  <anchor x="422" y="0" name="ogonek"/>
   <outline>
     <component base="B"/>
   </outline>

@@ -17,7 +17,7 @@ import string
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'Baukunst Wien'
 FAMILY='Baukunst Wien'
-VERSION='1.002'
+VERSION='1.003'
 DATE=timestampSinceEpoch(1797206400)
 COPYRIGHT='Copyright 2026 Dominik Scholz'
 LICENSE_URL='https://openfontlicense.org'

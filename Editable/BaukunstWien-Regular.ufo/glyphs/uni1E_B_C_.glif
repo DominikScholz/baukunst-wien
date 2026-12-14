@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni1EBC" format="2">
-  <advance width="716"/>
+  <advance width="710"/>
   <unicode hex="1EBC"/>
   <outline>
     <component base="E"/>

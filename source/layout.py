@@ -1,186 +1,118 @@
 """Spacing classes, pair kerning and OpenType layout for both cuts."""
 from collections import defaultdict
-from drawing import *
+from itertools import product
+from math import ceil, exp, log
+from string import ascii_uppercase
+from fontTools.pens.freetypePen import FreeTypePen
+
+# One pixel spans four design units. The extra rows include upper and lower
+# marks, and the horizontal padding catches overhanging accents on I.
+CAP_ROWS=slice((976-700)//4,976//4)
+PAD=8
+
+def edges(g):
+    """Distances from the two advance edges to ink, every four units from y=976 to -224."""
+    pen=FreeTypePen(None)
+    g.outline.draw(pen)
+    width=ceil(g.advance/4)+2*PAD
+    buf,_=pen.buffer(width,300,(.25,0,0,.25,PAD,56))
+    left,right=[],[]
+    for i in range(0,len(buf),width):
+        row=buf[i:i+width]
+        start=width-len(row.lstrip(b'\0'))
+        end=len(row.rstrip(b'\0'))
+        if end:
+            left.append(4*(start-PAD+1-row[start]/255))
+            right.append(g.advance-4*(end-PAD-1+row[end-1]/255))
+        else:
+            left.append(1000)
+            right.append(1000)
+    return left,right
+
+def envelope(edge,step=3):
+    # Limit the contribution of deep recesses, e.g. below the arm of F.
+    p=edge.copy()
+    for i in range(1,len(p)):
+        p[i]=min(p[i],p[i-1]+step)
+    for i in reversed(range(len(p)-1)):
+        p[i]=min(p[i],p[i+1]+step)
+    return p
 
 def space(d):
-    k=d.kern
-    def pairs(lefts,rights,n):
-        for l in lefts:
-            for r in rights:
-                k[l,r]=n
-    # Straight stems, open shapes, diagonals and bowls.
-    stems='BDEFHIKLMNPRU'
-    roundleft='CGOQ'
-    pairs(stems,'VWY',-19)
-    pairs('HKMNPRU','A',-14)
-    pairs('IL','CGOQ',-7)
-    pairs('B','AVWY',-25)
-    pairs('B','T',-25)
-    pairs('B','X',-9)
-    pairs('C','CGOQ',-30)
-    pairs('C','J',-13)
-    pairs('D','ATVWXY',-51)
-    pairs('D','J',-33)
-    pairs('D','Z',-17)
-    pairs('E','VWX',5)
-    pairs('E','Y',3)
-    pairs('E','J',11)
-    pairs('E','T',5)
-    pairs('F','J',-110)
-    pairs('F','A',-130)
-    pairs('F','CGOQ',-16)
-    pairs('F','VWTY',32)
-    pairs('F','X',12)
-    pairs('F','Z',-9)
-    pairs('HNMU','T',-12)
-    pairs('HI','J',-10)
-    pairs('I','AVWY',-18)
-    pairs('J','A',-47)
-    pairs('J','J',-21)
-    pairs('K','CGOQ',-76)
-    pairs('K','S',-17)
-    pairs('K','J',7)
-    pairs('K','A',35)
-    pairs('K','VWY',32)
-    pairs('K','T',15)
-    pairs('K','X',27)
-    pairs('L','CGOQ',-63)
-    pairs('L','T',-177)
-    pairs('L','VW',-124)
-    pairs('L','Y',-156)
-    pairs('L','U',-42)
-    pairs('L','J',54)
-    pairs('L','A',40)
-    pairs('L','X',35)
-    pairs('L','Z',27)
-    pairs('O','A',-52)
-    pairs('O','VW',-53)
-    pairs('O','XY',-57)
-    pairs('O','J',-38)
-    pairs('O','Z',-30)
-    pairs('OQ','CGOQ',-9)
-    pairs('P','A',-117)
-    pairs('P','J',-96)
-    pairs('P','T',4)
-    pairs('P','VWY',-6)
-    pairs('P','X',-19)
-    pairs('P','Z',-12)
-    pairs('Q','A',16)
-    pairs('Q','VWY',-51)
-    pairs('Q','T',-34)
-    pairs('R','CGOQ',-54)
-    pairs('R','VW',-81)
-    pairs('R','Y',-98)
-    pairs('R','T',-66)
-    pairs('R','U',-32)
-    pairs('R','X',-10)
-    pairs('R','A',-18)
-    pairs('S','VWY',-41)
-    pairs('S','A',-13)
-    pairs('S','J',0)
-    pairs('S','X',-14)
-    pairs('S','Z',-9)
-    pairs('T','A',-151)
-    pairs('T','CGOQ',-42)
-    pairs('T','J',-165)
-    pairs('T','S',-18)
-    pairs('T','TVWY',58)
-    pairs('T','X',43)
-    pairs('T','Z',18)
-    pairs('T',stems,-10)
-    pairs('U','J',-38)
-    pairs('U','A',-51)
-    pairs('A',stems,-19)
-    pairs('A','A',63)
-    pairs('A','CGOQ',-55)
-    pairs('A','J',43)
-    pairs('A','T',-154)
-    pairs('A','VW',-118)
-    pairs('A','Y',-125)
-    pairs('A','X',51)
-    pairs('A','Z',29)
-    pairs('VYW',stems,-23)
-    pairs('VW','A',-119)
-    pairs('VW','CGOQ',-55)
-    pairs('VW','J',-96)
-    pairs('VW','S',-12)
-    pairs('VYW','T',64)
-    pairs('VYW','VWY',72)
-    pairs('VYW','X',60)
-    pairs('VYW','Z',31)
-    pairs('X','A',45)
-    pairs('X','CGOQ',-64)
-    pairs('X','J',11)
-    pairs('X','S',-10)
-    pairs('X','T',45)
-    pairs('X','VWY',58)
-    pairs('X','X',44)
-    pairs('X','Z',21)
-    pairs('Y','A',-128)
-    pairs('Y','CGOQ',-70)
-    pairs('Y','J',-134)
-    pairs('Y','S',-26)
-    pairs('Z','CGOQ',-36)
-    pairs('Z','J',15)
-    pairs('Z','A',25)
-    pairs('Z','T',12)
-    pairs('Z','VWY',27)
-    pairs('Z','X',18)
-    # Pair targets, in units of ink-to-ink spacing, derived from the two
-    # title lines and the more widely spaced byline. The glyphs themselves
-    # remain unchanged for text having different neighboring characters.
-    gaps=dict(DI=169,IE=245,BA=66,AU=67,UK=212,KU=83,UN=208,NS=182,ST=75,
-              SE=158,ER=193,RE=223,ZE=166,EI=215,IT=115,OT=51,TO=51,WA=-56,
-              AG=19,GN=151,NE=226)
-    if d.light:
-        gaps.update(ER=215,GN=143,NE=237,WA=-54,AG=18)
-    for (a,b),target in gaps.items():
-        k[a,b]=target-d[a].right-d[b].left
-    # Translate letter groups across special and accented forms.
-    for n,l,r in [('AE','A','E'),('OE','O','E'),('IJ','I','J'),('Thorn','N','P')]:
-        for (a,b),value in list(k.items()):
-            if b==l:
-                k[a,n]=value
-            if a==r:
-                k[n,b]=value
-    pairs(['Thorn'],'J',-62)
-    stops=['period','comma','ellipsis','lowquote']
-    quotes=['quotesingle','quotedbl','openquote','closequote']
-    pairs('ATVWY',['hyphen'],-37)
-    pairs('KX',['hyphen'],-60)
-    pairs(['hyphen'],'ATVWY',-41)
-    pairs(['hyphen'],'X',-60)
-    pairs('A',quotes,-104)
-    pairs(quotes,'A',-102)
-    pairs('L',quotes,-124)
-    pairs(quotes,'J',-111)
-    pairs('DVWYOT',stops,-69)
-    pairs('TFP',stops,-137)
-    pairs('A',stops,23)
-    pairs(stops,'TVWY',-109)
-    pairs(stops,'A',25)
-    pairs('VWTY',quotes,49)
-    pairs(quotes,'TVWY',51)
-    pairs(['slash'],'A',-81)
-    pairs('WVY',['slash'],-80)
-    pairs('LF',['parenleft'],-24)
-    pairs(['parenleft'],'CGOQ',-25)
-    pairs('DO',['parenright'],-25)
-    pairs('A',['guillemotright'],13)
-    pairs('A',['guillemotleft'],-47)
-    pairs(['guillemotright'],'A',-47)
-    pairs('TVYW',['guillemotleft'],-63)
-    pairs(['guillemotright'],'TVWY',-63)
-    pairs('VYTW',['colon','semicolon'],-31)
-    pairs(['seven'],['four'],-53)
-    pairs(['seven'],stops,-98)
-    pairs(['four'],['seven'],-12)
-    pairs(['one'],['one'],-23)
-    pairs(['one'],['seven'],-21)
-    pairs(['two','three','five'],['one'],-16)
-    pairs(['colon'],['one'],-14)
-    pairs(['seven'],['one'],18)
-    pairs(['one'],stops,-19)
+    letters=list(ascii_uppercase)+['T_T','AE','OE','IJ','Thorn','Oslash','Tbar','Ldot','Lslash','Hbar']
+    stops='.,…„'
+    quotes='\'"‘’'
+    signs=stops+quotes+'-/:;()«»'
+    keys={c:d[d.cmap[ord(c)]].key for c in signs}
+    # Measure the base shapes within the cap height. Use the outermost ink
+    # of *all* class members for clearance, including accents and brackets.
+    models=letters+d.digits+[d.cmap[ord(c)] for c in signs]
+    profiles={d[n].key:edges(d[n]) for n in models}
+    optical={k:tuple(envelope(p[CAP_ROWS]) for p in v) for k,v in profiles.items()}
+    guard=profiles.copy()
+    for name,g in d.glyphs.items():
+        if g.key not in guard or name in models or len(g.components)==1:
+            continue
+        l,r=edges(g)
+        left,right=guard[g.key]
+        guard[g.key]=list(map(min,left,l)),list(map(min,right,r))
+    # Extend the safety check into neighbouring rows at 45 degrees.
+    for k,(l,r) in guard.items():
+        guard[k]=l,envelope(r,4)
+
+    def closest(profiles,a,b):
+        return min(x+y for x,y in zip(profiles[a][1],profiles[b][0]))
+
+    def pair(a,b,target,minimum,strength,*,floor=-200,threshold=10,safety=60):
+        # A soft minimum gives long parallel strokes more influence than
+        # isolated corners. Keep some of the designed sidebearings, too.
+        gaps=[x+y for x,y in zip(optical[a][1],optical[b][0])]
+        distance=-70*log(sum(exp(-g/70) for g in gaps)/len(gaps))
+        kern=5*round(strength*(target-distance)/5)
+        if abs(kern)<threshold:
+            kern=0
+        limit=max(floor,minimum-closest(profiles,a,b),safety-closest(guard,a,b))
+        kern=max(kern,5*ceil(limit/5))
+        if kern:
+            d.kern[a,b]=kern
+
+    overhang=('W','V','Y','T','T_T')
+    round_left=('C','G','O','Q','OE')
+    for a,b in product(letters,repeat=2):
+        target=d.pick(210,220)
+        minimum=d.pick(114,120)
+        floor=-200
+        # Projecting arms and diagonal tips need more air at the cap line.
+        if a in overhang or b in overhang:
+            minimum+=14
+        # A horizontal scan understates the proximity of the Q tail below
+        # the baseline, and of the diagonal that skims the bowl in PX.
+        if a=='Q' or (a=='P' and b=='X'):
+            minimum+=18
+        if a in ('K','S') and b in overhang:
+            floor=(96 if a=='K' else 74)-d[a].right-d[b].left
+        # The isolated I needs less air than a full-width H. Balance the
+        # open foot of F/P against the diagonal leg of R and round bowls.
+        if a=='I' or b=='I':
+            target-=12
+        if a=='R' and b in round_left:
+            target+=34
+        if a in ('F','P'):
+            target-=24
+        if a in ('D','O') and b in round_left:
+            target-=22
+        if a in ('L','Lslash'):
+            target-=14
+        pair(a,b,target,minimum,.78,floor=floor)
+    for a,b in product(d.digits,repeat=2):
+        pair(a,b,d.pick(184,192),d.pick(100,106),.72,threshold=5)
+    for a in letters+d.digits:
+        for c in signs:
+            target=166 if c in stops+quotes+':;' else 182
+            if c not in '(«':
+                pair(a,keys[c],target,96,.55,floor=-135,threshold=25,safety=92)
+            if c not in ')»':
+                pair(keys[c],a,target,96,.55,floor=-135,threshold=25,safety=92)
 
 def features(d):
     classes=defaultdict(list)

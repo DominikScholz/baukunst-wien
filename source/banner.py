@@ -53,8 +53,8 @@ def line(text,style,size,cls='',extra=''):
     return (f'<div class="set {cls}" style="font-weight:{WEIGHTS[style]};'
             f'font-size:{size}px;{extra}">{escape(text)}</div>')
 
-HERO='HÜTTELDORF № 24'
-LIGHT='OTTO WAGNER · ARCHITEKTUR 1914'
+HERO='ARCHITEKTUR'
+LIGHT='OTTO WAGNER · HÜTTELDORF № 24'
 UPPER=('ABCDEFGHIJKLM','NOPQRSTUVWXYZ')
 EXTRA=('Ä Ö Ü ẞ Æ Œ Ø Å · 0123456789','& ! ? + × € £ № • — « »')
 PROOF='WIENER WERKSTÄTTE'
@@ -124,11 +124,11 @@ footer .label b{{font-weight:500;color:#D9785F}}
 
 <div class="block" style="top:74px">
   <div class="label index">01 / Regular · 400</div>
-  <div style="margin-top:46px">{line(HERO,'Regular',hero,'cap')}</div>
+  <div style="margin-top:24px">{line(HERO,'Regular',hero,'cap')}</div>
 </div>
-<div class="block" style="top:252px">
+<div class="block" style="top:244px">
   <div class="label index">02 / Light · 300</div>
-  <div style="margin-top:18px">{line(LIGHT,'Light',light,'cap')}</div>
+  <div style="margin-top:24px">{line(LIGHT,'Light',light,'cap')}</div>
 </div>
 
 <div class="rule" style="top:340px"></div>
@@ -146,7 +146,7 @@ footer .label b{{font-weight:500;color:#D9785F}}
     </div>
     <div class="stack" style="--gap:14px;padding-top:4px">
       {line(PROOF,'Regular',proof,'cap')}
-      <div class="set cap" style="font-weight:300;font-size:27px"><span style="font-feature-settings:'frac' 1">23/48</span>  ·  ½ + ¼</div>
+      <div class="set cap" style="font-weight:300;font-size:27px">1914  ·  <span style="font-feature-settings:'frac' 1">23/48</span>  ·  ½ + ¼</div>
     </div>
   </div>
 </div>

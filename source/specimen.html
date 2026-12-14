@@ -19,7 +19,9 @@ main { margin:auto; max-width:1000px; container-type:inline-size }
 .sheet.separate .type { font-variant-ligatures:none }
 .light { font-weight:300 }
 #cover .type { position:absolute; margin:0; white-space:nowrap; text-align:left }
-.work { top:13.12%; left:6.40%; font-size:10.305cqw; line-height:.957 }
+.work { top:13.12%; left:6.40%; font-size:10.39cqw; line-height:.95 }
+/* Match the two title measures only on the historical cover. */
+.work span { letter-spacing:.016em }
 .author { top:71.68%; left:16.24%; font-size:8.13cqw }
 #cover .author.separate { font-size:7.67cqw }
 #proof { position:absolute; inset:0 7.5%; display:grid; grid-template-rows:1fr 1fr; }
@@ -59,7 +61,7 @@ input[type=checkbox] { width:15px; height:15px; margin:0; accent-color:var(--for
 <main>
   <section class="sheet" aria-label="Baukunst Wien type specimen">
     <div id="cover" lang="de">
-      <div class="type work">DIE BAUKUNST<br>UNSERER ZEIT</div>
+      <div class="type work">DIE BAUKUNST<br><span>UNSERER ZEIT</span></div>
       <div class="type light author">OTTO WAGNER</div>
     </div>
     <div id="proof" hidden>

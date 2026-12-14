@@ -1,8 +1,9 @@
 BAUKUNST WIEN
-Regular and Light  /  Version 1.002
+Regular and Light  /  Version 1.003
 
-W now has even outer strokes and slightly fuller lower joins in both
-weights, including its accented forms. Letter widths and spacing are unchanged.
+Both weights have revised spacing and kerning for capitals, accented
+letters, proportional figures and punctuation. The joined TT now has
+its own spacing. Tabular figures retain their fixed width.
 
 Open “Try Baukunst Wien.html” in a browser to preview both weights offline.
 Type into the field, or select A–Z to see the alphabet and figures.

@@ -11,9 +11,9 @@ import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTCollection,TTFont
 from build import ROOT, FAMILY, OUT, COPYRIGHT, LICENSE, LICENSE_URL, build_design
-from drawing import clip,offset
+from drawing import clip,group,offset,sk
 
-def validate_shape(data,style):
+def validate_shape(data,d):
     face=hb.Face(data)
     font=hb.Font(face)
     def shape(s,**features):
@@ -32,11 +32,21 @@ def validate_shape(data,style):
         assert shape(model)==shape(normalize('NFD',model)),model
         assert not any(n=='.notdef' for n,a,b,c in shape(model))
     assert [g[0] for g in shape('12/35',frac=True)]==['one.numr','two.numr','fraction','three.dnom','five.dnom']
-    if style=='Regular':
-        assert sum(g[1] for g in shape('DIE BAUKUNST'))==8378
-        assert sum(g[1] for g in shape('UNSERER ZEIT'))==8375
+    # Audit compiled GPOS, including both the joined and separate T pairs.
+    caps=list(string.ascii_uppercase)+['TT']
+    for group in (caps,list(string.digits)):
+        for left,right in itertools.product(group,repeat=2):
+            a,b=('T_T' if s=='TT' else d.cmap[ord(s)] for s in (left,right))
+            if right=='TT' and left=='T':
+                continue  # TTT shapes as T_T followed by T.
+            run=shape(left+right,liga='TT' in (left,right))
+            expected=d[a].advance+d[b].advance+d.kern.get((a,b),0)
+            assert len(run)==2 and sum(g[1] for g in run)==expected,(left,right,run)
+    if d.style=='Regular':
+        assert sum(g[1] for g in shape('DIE BAUKUNST'))==8309
+        assert sum(g[1] for g in shape('UNSERER ZEIT'))==8131
     else:
-        assert sum(g[1] for g in shape('OTTO WAGNER'))==8069
+        assert sum(g[1] for g in shape('OTTO WAGNER'))==8076
 
 def validate_glyphs(f,d):
     assert f['name'].getDebugName(16)==FAMILY
@@ -58,7 +68,7 @@ def validate_glyphs(f,d):
     buf=BytesIO()
     f.save(buf)
     face=freetype.Face(BytesIO(buf.getvalue()))
-    validate_shape(buf.getvalue(),d.style)
+    validate_shape(buf.getvalue(),d)
     for px in (16,125):
         face.set_pixel_sizes(0,px)
         for gid,name in enumerate(f.getGlyphOrder()):
@@ -80,10 +90,31 @@ def collisions(d):
             assert area<.5,(left,right,area)
     print(d.style,'verified',len(letters)**2,'Latin letter pairs')
 
+def clearance(d):
+    # Independent outline check. Expand each edge with round joins so
+    # diagonals, corners and marks are checked across scan lines as well.
+    caps=list(string.ascii_uppercase)+['T_T']
+    accents=[d.cmap[ord(c)] for c in 'ÄÖÜÉÏÀÅ']
+    overhang=list('TFVWYLP')+['T_T']
+    for lefts,rights,radius in [(caps,caps,100),(d.digits,d.digits,95),
+                                (accents,overhang,100),(overhang,accents,100)]:
+        for left in lefts:
+            a=d[left]
+            edge=group(a.outline)
+            edge.stroke(2*radius,sk.LineCap.BUTT_CAP,sk.LineJoin.ROUND_JOIN,4)
+            edge.convertConicsToQuads(.1)
+            for right in rights:
+                b=d[right]
+                shift=a.advance+d.kern.get((a.key,b.key),0)
+                if b.bounds[0]+shift<edge.bounds[2]:
+                    assert clip(edge,offset(b.outline,shift)).area<.5,(left,right,radius)
+    print(d.style,'verified cap, TT, accent and figure clearances')
+
 def main():
     designs={d.style:d for d in (build_design()[0],build_design(True)[0])}
     for d in designs.values():
         collisions(d)
+        clearance(d)
     with TemporaryDirectory() as tmp,ZipFile(ROOT/'BaukunstWien.zip') as archive:
         assert not archive.testzip() and len(archive.namelist())==11
         assert archive.read(FAMILY+'/OFL.txt')==(ROOT/'OFL.txt').read_bytes()
