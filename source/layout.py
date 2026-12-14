@@ -82,15 +82,16 @@ def space(d):
         target=d.pick(210,220)
         minimum=d.pick(114,120)
         floor=-200
-        # Projecting arms and diagonal tips need more air at the cap line.
-        if a in overhang or b in overhang:
+        # Projecting arms and diagonal tips need more air at the cap line,
+        # except after K whose upper arm already sits well inside its lower leg.
+        if (a in overhang or b in overhang) and a!='K':
             minimum+=14
         # A horizontal scan understates the proximity of the Q tail below
         # the baseline, and of the diagonal that skims the bowl in PX.
         if a=='Q' or (a=='P' and b=='X'):
             minimum+=18
-        if a in ('K','S') and b in overhang:
-            floor=(96 if a=='K' else 74)-d[a].right-d[b].left
+        if a=='S' and b in overhang:
+            floor=74-d[a].right-d[b].left
         # The isolated I needs less air than a full-width H. Balance the
         # open foot of F/P against the diagonal leg of R and round bowls.
         if a=='I' or b=='I':
