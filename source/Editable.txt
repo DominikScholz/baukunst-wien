@@ -15,3 +15,9 @@ the folder containing the two UFOs.
 
 fontmake -u BaukunstWien-Regular.ufo -o otf --no-autohint --no-production-names
 fontmake -u BaukunstWien-Light.ufo -o otf --no-autohint --no-production-names
+
+Source image
+
+Baukunst Wien is based on the cover lettering in this Wien Museum image.
+
+Otto Wagner (Künstler), "Die Baukunst unserer Zeit", Umschlag / Typografie, Entwurf, 1914, Wien Museum Inv.-Nr. 139637/2, CC0 (https://sammlung.wienmuseum.at/objekt/393071/)

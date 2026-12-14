@@ -33,5 +33,11 @@ ligatures (liga) to separate the two Ts. Other OpenType options include
 tabular figures (tnum), diagonal fractions (frac), superscripts (sups)
 and subscripts (subs).
 
+Source image
+
+Baukunst Wien is based on the cover lettering in this Wien Museum image.
+
+Otto Wagner (Künstler), "Die Baukunst unserer Zeit", Umschlag / Typografie, Entwurf, 1914, Wien Museum Inv.-Nr. 139637/2, CC0 (https://sammlung.wienmuseum.at/objekt/393071/)
+
 The source image shows A B D E G I K N O R S T U W Z and a joined TT.
 The other capitals, numbers, accents and punctuation extend that design.
