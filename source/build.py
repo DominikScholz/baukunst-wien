@@ -19,6 +19,10 @@ OUT=ROOT/'Baukunst Wien'
 FAMILY='Baukunst Wien'
 VERSION='1.002'
 DATE=timestampSinceEpoch(1797206400)
+COPYRIGHT='Copyright 2026 Dominik Scholz'
+LICENSE_URL='https://openfontlicense.org'
+LICENSE=('This Font Software is licensed under the SIL Open Font License, Version 1.1. '
+         'This license is available with a FAQ at: '+LICENSE_URL)
 
 def start(light=False):
     d=Design(light)
@@ -44,6 +48,7 @@ def names(d):
     fullname=FAMILY+' '+d.style
     ps=fullname.replace(' ','-').replace('Baukunst-Wien','BaukunstWien')
     return {
+        'copyright':COPYRIGHT,
         'familyName':fullname if d.light else FAMILY,
         'styleName':'Regular',
         'typographicFamily':FAMILY,
@@ -54,6 +59,8 @@ def names(d):
         'version':'Version '+VERSION,
         'description':'Geometric display capitals drawn from the cover lettering of Die Baukunst unserer Zeit. Includes the original joined TT.',
         'sampleText':'Die Baukunst unserer Zeit',
+        'licenseDescription':LICENSE,
+        'licenseInfoURL':LICENSE_URL,
     }
 
 def flatten(d,components,dx=0,dy=0):

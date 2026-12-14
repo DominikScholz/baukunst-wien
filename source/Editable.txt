@@ -16,6 +16,11 @@ the folder containing the two UFOs.
 fontmake -u BaukunstWien-Regular.ufo -o otf --no-autohint --no-production-names
 fontmake -u BaukunstWien-Light.ufo -o otf --no-autohint --no-production-names
 
+License
+
+The editable UFO sources are licensed under the SIL Open Font License,
+Version 1.1. The full license is in OFL.txt and at https://openfontlicense.org
+
 Source image
 
 Baukunst Wien is based on the cover lettering in this Wien Museum image.

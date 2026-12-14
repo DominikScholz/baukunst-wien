@@ -5,7 +5,7 @@ from fontTools.pens.pointPen import SegmentToPointPen
 from fontTools.pens.qu2cuPen import Qu2CuPen
 from fontTools.pens.roundingPen import RoundingPen
 from fontTools.pens.recordingPen import RecordingPointPen
-from build import ROOT, FAMILY, VERSION, build_design, flatten, names
+from build import ROOT, FAMILY, VERSION, COPYRIGHT, LICENSE, LICENSE_URL, build_design, flatten, names
 
 UFO=ROOT/'Editable'
 
@@ -15,6 +15,7 @@ def write_source(d,fea):
     info=SimpleNamespace(familyName=FAMILY,styleName=d.style,styleMapFamilyName=names(d)['familyName'],
         styleMapStyleName='regular',unitsPerEm=1000,ascender=975,descender=-225,
         xHeight=700,capHeight=700,italicAngle=0,versionMajor=major,versionMinor=minor,
+        copyright=COPYRIGHT,openTypeNameLicense=LICENSE,openTypeNameLicenseURL=LICENSE_URL,
         openTypeNameDescription=names(d)['description'],openTypeNameSampleText=names(d)['sampleText'],
         openTypeOS2WeightClass=d.weight,openTypeOS2WidthClass=5,openTypeOS2Type=[],
         openTypeOS2Selection=[7],openTypeOS2VendorID='BWIE',postscriptFontName=names(d)['psName'],

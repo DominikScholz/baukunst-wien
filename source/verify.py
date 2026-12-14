@@ -5,12 +5,12 @@ from pathlib import Path
 from zipfile import ZipFile
 from unicodedata import normalize
 from tempfile import TemporaryDirectory
-import itertools, string, subprocess, sys
+import itertools, plistlib, string, subprocess, sys
 import freetype
 import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTCollection,TTFont
-from build import ROOT, FAMILY, OUT, build_design
+from build import ROOT, FAMILY, OUT, COPYRIGHT, LICENSE, LICENSE_URL, build_design
 from drawing import clip,offset
 
 def validate_shape(data,style):
@@ -41,6 +41,9 @@ def validate_shape(data,style):
 def validate_glyphs(f,d):
     assert f['name'].getDebugName(16)==FAMILY
     assert f['name'].getDebugName(17)==d.style
+    assert f['name'].getDebugName(0)==COPYRIGHT
+    assert f['name'].getDebugName(13)==LICENSE
+    assert f['name'].getDebugName(14)==LICENSE_URL
     assert f['OS/2'].usWeightClass==d.weight
     assert f['OS/2'].sCapHeight==700 and f['OS/2'].getCodePageRanges()>={0,1,4,7}
     assert f['head'].yMax<=f['OS/2'].usWinAscent
@@ -82,7 +85,8 @@ def main():
     for d in designs.values():
         collisions(d)
     with TemporaryDirectory() as tmp,ZipFile(ROOT/'BaukunstWien.zip') as archive:
-        assert not archive.testzip() and len(archive.namelist())==10
+        assert not archive.testzip() and len(archive.namelist())==11
+        assert archive.read(FAMILY+'/OFL.txt')==(ROOT/'OFL.txt').read_bytes()
         archive.extractall(tmp)
         pkg=Path(tmp)/FAMILY
         html=(pkg/'Try Baukunst Wien.html').read_text()
@@ -111,6 +115,10 @@ def main():
                 validate_glyphs(font,designs[font['name'].getDebugName(17)])
     with ZipFile(ROOT/'BaukunstWien-Sources.zip') as z:
         assert not z.testzip()
+        assert z.read(FAMILY+' Sources/OFL.txt')==(ROOT/'OFL.txt').read_bytes()
+        for style in designs:
+            info=plistlib.loads(z.read(f'{FAMILY} Sources/BaukunstWien-{style}.ufo/fontinfo.plist'))
+            assert (info['copyright'],info['openTypeNameLicense'],info['openTypeNameLicenseURL'])==(COPYRIGHT,LICENSE,LICENSE_URL)
         assert sum(n.endswith('.glif') for n in z.namelist())==sum(len(d.glyphs) for d in designs.values())
     print('Both archives verified.')
 

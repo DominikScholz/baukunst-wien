@@ -15,4 +15,6 @@ uv pip install -r source/requirements.txt
 
 The verification script also checks Core Text on macOS with the command-line developer tools. Registration is limited to the validation process.
 
+To redraw the README banner (`specimen.png`) from the compiled web fonts, run `.venv/bin/python source/banner.py` after the build. It renders with headless Google Chrome on macOS.
+
 Edit the Python paths here to regenerate the packages. To work in a font editor, use a separate copy of the UFO folders instead. Running the exporter again will regenerate those folders from the Python drawings.

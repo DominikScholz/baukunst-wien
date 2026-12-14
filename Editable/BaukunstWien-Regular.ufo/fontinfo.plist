@@ -6,6 +6,8 @@
     <integer>975</integer>
     <key>capHeight</key>
     <integer>700</integer>
+    <key>copyright</key>
+    <string>Copyright 2026 Dominik Scholz</string>
     <key>descender</key>
     <integer>-225</integer>
     <key>familyName</key>
@@ -20,6 +22,10 @@
     <integer>0</integer>
     <key>openTypeNameDescription</key>
     <string>Geometric display capitals drawn from the cover lettering of Die Baukunst unserer Zeit. Includes the original joined TT.</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
     <key>openTypeNameSampleText</key>
     <string>Die Baukunst unserer Zeit</string>
     <key>openTypeOS2Selection</key>

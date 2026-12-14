@@ -33,6 +33,11 @@ ligatures (liga) to separate the two Ts. Other OpenType options include
 tabular figures (tnum), diagonal fractions (frac), superscripts (sups)
 and subscripts (subs).
 
+License
+
+The font files are licensed under the SIL Open Font License, Version 1.1.
+The full license is in OFL.txt and at https://openfontlicense.org
+
 Source image
 
 Baukunst Wien is based on the cover lettering in this Wien Museum image.

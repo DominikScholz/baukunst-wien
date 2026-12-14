@@ -31,6 +31,7 @@ def package():
     make_collection()
     make_specimen()
     (OUT/'Read me.txt').write_bytes((SOURCE/'Readme.txt').read_bytes())
+    (OUT/'OFL.txt').write_bytes((ROOT/'OFL.txt').read_bytes())
     (OUT/'Web'/'BaukunstWien.css').write_bytes((SOURCE/'BaukunstWien.css').read_bytes())
     files=[(f,f.relative_to(ROOT)) for f in sorted(OUT.rglob('*')) if f.is_file() and not f.name.startswith('.')]
     files.append((ROOT/'BaukunstWien.ttc',Path(FAMILY)/'BaukunstWien.ttc'))
@@ -40,6 +41,7 @@ def package():
         folder=Path(FAMILY+' Sources')
         files=[(f,folder/f.relative_to(base)) for f in sorted(base.rglob('*')) if f.is_file() and not f.name.startswith('.')]
         files.append((SOURCE/'Editable.txt',folder/'Read me.txt'))
+        files.append((ROOT/'OFL.txt',folder/'OFL.txt'))
         archive(ROOT/'BaukunstWien-Sources.zip',files)
 
 if __name__=='__main__':
